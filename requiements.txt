@@ -2,3 +2,8 @@ langchain
 langchain_community
 streamlit
 langchain-ollama
+langchain_text_splitters
+pandas
+faiss-cpu
+langchain_huggingface
+sentence-transformers
