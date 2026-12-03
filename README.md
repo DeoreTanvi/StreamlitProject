@@ -39,7 +39,7 @@
 <details open>
 <summary><b>1. <code>app.py</code> — Streaming Ollama Chatbot (Port <code>8502</code>)</b></summary>
 
-A ChatGPT-style conversational interface powered by [`app.py`](./app.py) (`Streamlit` + `langchain-ollama`).
+A ChatGPT-style conversational interface powered by [`apps/app.py`](./apps/app.py) (`Streamlit` + `langchain-ollama`).
 
 | Feature | Implementation |
 |---|---|
@@ -50,7 +50,7 @@ A ChatGPT-style conversational interface powered by [`app.py`](./app.py) (`Strea
 | **Reset Conversation** | **Clear Chat** button clears state & triggers `st.rerun()` |
 
 ```bash
-./myenv/bin/streamlit run app.py --server.port 8502
+./myenv/bin/streamlit run apps/app.py --server.port 8502
 ```
 
 </details>
@@ -58,7 +58,7 @@ A ChatGPT-style conversational interface powered by [`app.py`](./app.py) (`Strea
 <details>
 <summary><b>2. <code>streamlitcontrols.py</code> — Interactive Streamlit Controls Lab (Port <code>8501</code>)</b></summary>
 
-A compact playground in [`streamlitcontrols.py`](./streamlitcontrols.py) demonstrating reactive Streamlit UI primitives:
+A compact playground in [`streamlitcontrols.py`](./apps/streamlitcontrols.py) demonstrating reactive Streamlit UI primitives:
 
 - **Greeting Trigger:** `st.text_input("Enter your name:")` paired with `st.button("Greet")`.
 - **Live CSV Inspector:** `st.file_uploader("upload a csv", type="csv")` parsed into a `pandas` DataFrame (`pd.read_csv`).
@@ -66,15 +66,15 @@ A compact playground in [`streamlitcontrols.py`](./streamlitcontrols.py) demonst
 - **Batched Form:** `st.form("user_form")` with `st.form_submit_button("Submit")` and `st.success(...)`.
 
 ```bash
-./myenv/bin/streamlit run streamlitcontrols.py --server.port 8501
+./myenv/bin/streamlit run apps/streamlitcontrols.py --server.port 8501
 ```
 
 </details>
 
 <details>
-<summary><b>3. <code>cppData.ipynb</code> &amp; <code>CppData.txt</code> — LangChain RAG Document Loader</b></summary>
+<summary><b>3. <code>rag/text/cppData.ipynb</code> &amp; <code>rag/text/CppData.txt</code> — LangChain RAG Document Loader</b></summary>
 
-Jupyter notebook [`cppData.ipynb`](./cppData.ipynb) demonstrating document ingestion from [`CppData.txt`](./CppData.txt):
+Jupyter notebook [`cppData.ipynb`](./rag/text/cppData.ipynb) demonstrating document ingestion from [`CppData.txt`](./rag/text/CppData.txt):
 
 ```python
 from langchain_community.document_loaders import TextLoader
@@ -84,7 +84,7 @@ text_documents = loader.load()
 print(text_documents[0])
 ```
 
-Paired with vector/embedding libraries in [`requiements.txt`](./requiements.txt) (`langchain_text_splitters`, `faiss-CPU`, `sentence_transformers`) for downstream chunking and semantic retrieval.
+Paired with vector/embedding libraries in [`requirements.txt`](./requirements.txt) (`langchain-text-splitters`, `faiss-cpu`, `sentence-transformers`) for downstream chunking and semantic retrieval.
 
 </details>
 
@@ -134,10 +134,10 @@ sequenceDiagram
 
 Interactive setup checklist:
 
-- [ ] **1. Activate environment & install dependencies** (from [`requiements.txt`](./requiements.txt)):
+- [ ] **1. Activate environment & install dependencies** (from [`requirements.txt`](./requirements.txt)):
   ```bash
   source myenv/bin/activate
-  pip install -r requiements.txt
+  pip install -r requirements.txt
   ```
 - [ ] **2. Install & start Ollama, then pull `llama3.2`:**
   ```bash
@@ -147,8 +147,8 @@ Interactive setup checklist:
   ```
 - [ ] **3. Run the Streamlit apps:**
   ```bash
-  ./myenv/bin/streamlit run streamlitcontrols.py --server.port 8501
-  ./myenv/bin/streamlit run app.py --server.port 8502
+  ./myenv/bin/streamlit run apps/streamlitcontrols.py --server.port 8501
+  ./myenv/bin/streamlit run apps/app.py --server.port 8502
   ```
 
 ---
@@ -166,11 +166,18 @@ Dec-Training/
 │   ├── architecture-flow.svg    # Bidirectional streaming flow diagram
 │   ├── terminal-demo.svg        # Animated zsh launch demo
 │   └── wave-footer.svg          # Morphing gradient wave footer
-├── app.py                       # Streaming Ollama + LangChain chatbot
-├── streamlitcontrols.py         # Interactive Streamlit widgets & CSV lab
-├── cppData.ipynb                # LangChain TextLoader notebook
-├── CppData.txt                  # C++ knowledge-base corpus
-├── requiements.txt              # Project Python dependencies
+├── apps/
+│   ├── app.py                   # Streaming Ollama + LangChain chatbot
+│   └── streamlitcontrols.py     # Interactive Streamlit widgets & CSV lab
+├── rag/
+│   ├── text/
+│   │   ├── cppData.ipynb        # LangChain TextLoader RAG notebook
+│   │   └── CppData.txt          # C++ knowledge-base corpus
+│   └── pdf/
+│       ├── pdfdata.ipynb        # LangChain PyPDFLoader RAG notebook
+│       ├── AYN.pdf              # Attention Is All You Need PDF
+│       └── sample.pdf           # Sample multi-page PDF
+├── requirements.txt             # Project Python dependencies
 └── README.md                    # Interactive animated documentation
 ```
 
@@ -280,7 +287,7 @@ ollama pull llama3.2
 <details>
 <summary><b>Streamlit opens on port <code>8502</code> instead of <code>8501</code></b></summary>
 
-Port `8501` is already occupied by another Streamlit instance (for example [`streamlitcontrols.py`](./streamlitcontrols.py)), so Streamlit automatically binds the next free port (`8502`). Pass `--server.port <PORT>` to pick a specific port.
+Port `8501` is already occupied by another Streamlit instance (for example [`streamlitcontrols.py`](./apps/streamlitcontrols.py)), so Streamlit automatically binds the next free port (`8502`). Pass `--server.port <PORT>` to pick a specific port.
 
 </details>
 
@@ -291,9 +298,9 @@ Port `8501` is already occupied by another Streamlit instance (for example [`str
 | Layer | Tools |
 |---|---|
 | **Frontend UI** | `streamlit`, `pandas` |
-| **LLM Orchestration** | `langchain`, `langchain_community`, `langchain-ollama`, `langchain_text_splitters` |
+| **LLM Orchestration** | `langchain`, `langchain-community`, `langchain-ollama`, `langchain-text-splitters` |
 | **Local Inference** | `ollama` (`llama3.2`) |
-| **Embeddings & Vector Store** | `sentence_transformers`, `faiss-CPU`, `landgchain_huggingface` |
+| **Embeddings & Vector Store** | `sentence-transformers`, `faiss-cpu`, `langchain-huggingface` |
 
 ---
 
