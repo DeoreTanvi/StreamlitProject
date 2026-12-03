@@ -19,3 +19,20 @@ if upload_file is not None:
     df = pd.read_csv(upload_file)
     st.write(df)
 
+#st.header("Using progress bar and spinner")
+#st.subheader("Progress Bar")
+#st.text("Progress updates as you upload the file")
+#t.markdown("**Bold** , *")
+
+option = st.radio("Choose view", ["Show Chart", "Show Table"])
+if option == "Show Chart":
+    st.write("Here is the chart!")
+else:
+    st.write("Here is the table!")
+
+with st.form("user_form"):
+    username = st.text_input("Username")
+    submitted = st.form_submit_button("Submit")
+
+if submitted:
+    st.success(f"Welcome, {username}!")
